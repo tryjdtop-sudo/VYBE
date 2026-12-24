@@ -46,25 +46,8 @@ private fun VybeApp() {
         Scaffold(
             containerColor = Night,
             bottomBar = {
-                NavigationBar(containerColor = Panel) {
-                    listOf("Home" to Icons.Rounded.Home, "Search" to Icons.Rounded.Search,
-                        "Library" to Icons.Rounded.LibraryMusic, "Settings" to Icons.Rounded.Settings).forEach { (name, icon) ->
-                        NavigationBarItem(
-                            selected = tab == name,
-                            onClick = { tab = name },
-                            icon = { Icon(icon, contentDescription = name) },
-                            label = { Text(when(name) { "Home" -> "Главная"; "Search" -> "Поиск"; "Library" -> "Медиатека"; else -> "Настройки" }) },
-                            colors = NavigationBarItemDefaults.colors(selectedIconColor = Violet, indicatorColor = Violet.copy(alpha=.15f))
-                        )
-                    }
-                }
-            },
-            bottomBar = {
                 Column {
-                    Row(
-                        Modifier.fillMaxWidth().background(Panel).clickable { playing = !playing }.padding(12.dp),
-                        verticalAlignment = Alignment.CenterVertically
-                    ) {
+                    Row(Modifier.fillMaxWidth().background(Panel).clickable { playing = !playing }.padding(12.dp), verticalAlignment = Alignment.CenterVertically) {
                         Box(Modifier.size(42.dp).background(Brush.linearGradient(listOf(Violet, Color(0xFF50317C))), RoundedCornerShape(10.dp)), contentAlignment = Alignment.Center) {
                             Icon(Icons.Rounded.GraphicEq, null, tint = Color.White)
                         }
@@ -77,10 +60,8 @@ private fun VybeApp() {
                         }
                     }
                     NavigationBar(containerColor = Panel) {
-                        listOf("Home" to Icons.Rounded.Home, "Search" to Icons.Rounded.Search,
-                            "Library" to Icons.Rounded.LibraryMusic, "Settings" to Icons.Rounded.Settings).forEach { (name, icon) ->
-                            NavigationBarItem(selected = tab == name, onClick = { tab = name },
-                                icon = { Icon(icon, null) },
+                        listOf("Home" to Icons.Rounded.Home, "Search" to Icons.Rounded.Search, "Library" to Icons.Rounded.LibraryMusic, "Settings" to Icons.Rounded.Settings).forEach { (name, icon) ->
+                            NavigationBarItem(selected = tab == name, onClick = { tab = name }, icon = { Icon(icon, null) },
                                 label = { Text(when(name) { "Home" -> "Главная"; "Search" -> "Поиск"; "Library" -> "Медиатека"; else -> "Настройки" }) },
                                 colors = NavigationBarItemDefaults.colors(selectedIconColor = Violet, indicatorColor = Violet.copy(alpha=.15f)))
                         }

@@ -84,8 +84,7 @@ private fun VybeApp() {
                                 Column {
                                     Text("WELCOME TO YOUR VYBE", color = Violet, fontSize = 11.sp, letterSpacing = 2.sp)
                                     Spacer(Modifier.height(8.dp))
-                                    Text("Звук, который
-чувствуешь.", fontSize = 27.sp, fontWeight = FontWeight.Bold, lineHeight = 32.sp)
+                                    Text("Звук, который\nчувствуешь.", fontSize = 27.sp, fontWeight = FontWeight.Bold, lineHeight = 32.sp)
                                     Text("Подключи музыкальный источник, чтобы начать.", color = Muted, fontSize = 12.sp)
                                 }
                             }
